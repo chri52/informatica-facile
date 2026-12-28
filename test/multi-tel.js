@@ -23,7 +23,7 @@ async function nuovo(browser, d) {
   p.on('pageerror', (e) => errori.push(`[${NOMI_D[d]}] errore JS: ${e.message}`));
   p.on('console', (m) => { if (m.type() === 'error' && !/socket|favicon|fonts|ERR_|Failed to load resource/.test(m.text())) errori.push(`[${NOMI_D[d]}] console: ${m.text().slice(0, 200)}`); });
   await p.goto(URL);
-  await p.evaluate(() => { Boss.config({ grigia: false }); Boss.disattiva(); });
+  await p.evaluate(() => { Boss.disattiva(); });
   await p.fill('#nome-ingresso', `G${d}${Math.random().toString(36).slice(2, 6)}`);
   await p.click('#form-nome button');
   return { ctx, p, errori, d };

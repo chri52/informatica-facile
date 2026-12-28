@@ -87,17 +87,3 @@ const { GIOCHI } = require('../giochi');
   assert.ok([1, 2, 3, 4].every((i) => g.riunione.voti[i] !== undefined), 'i computer votano');
   console.log(`✓ Chi è l'Alieno con i computer: strade sulla mappa, compiti, eliminazioni senza testimoni, corpi segnalati, chat e voto nelle riunioni, accuse lette in chat (vittorie ${JSON.stringify(vinte)}, espulsi giusti ${giusti}/${espulsi})`);
 }
-
-{
-  // tre tocchi nell'angolo per tornare al gioco dal telefono
-  const fs = require('fs'), path = require('path'), vm = require('vm');
-  const js = path.join(__dirname, '..', 'public', 'js');
-  const boss = fs.readFileSync(path.join(js, 'boss.js'), 'utf8');
-  const blocco = boss.slice(boss.indexOf('// (inizio: tre tocchi nell\'angolo'), boss.indexOf('// (fine: tre tocchi nell\'angolo'));
-  const T = vm.runInNewContext(`${blocco}; ({ treTocchi })`);
-  const prova = (tocchi) => { let st = null, esci = false; for (const [ora, x, y] of tocchi) { const r = T.treTocchi(ora, st, x, y, 400); st = r.stato; esci = esci || r.esci; } return esci; };
-  assert.ok(prova([[0, 390, 10], [400, 380, 20], [900, 395, 5]]), 'tre tocchi veloci nell\'angolo: si esce');
-  assert.ok(!prova([[0, 390, 10], [400, 380, 20], [2000, 395, 5]]), 'troppo lenti: no');
-  assert.ok(!prova([[0, 390, 10], [400, 200, 300], [700, 395, 5]]), 'un tocco fuori dall\'angolo azzera');
-  console.log('✓ Dispense: tre tocchi nell\'angolo per tornare al gioco dal telefono');
-}

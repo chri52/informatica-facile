@@ -1,7 +1,7 @@
 // ESILIO: l'Ammiraglio manda qualcuno via dal sito. Tutti vedono una scena a schermo intero (11 secondi):
 // il nome parte su una barchetta verso l'orizzonte al tramonto, arriva la tempesta, un fulmine, la barca affonda e il
 // nome scende in fondo al mare tra le bolle, fino a posarsi sulla sabbia accanto a un vecchio forziere.
-// Tutto disegnato qui (SVG e CSS), suoni generati col Web Audio. Non compare sulle dispense (Boss Key).
+// Tutto disegnato qui (SVG e CSS), suoni generati col Web Audio. Non compare sulle dispense.
 window.Esilio = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let audio = null;

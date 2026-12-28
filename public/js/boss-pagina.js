@@ -1,15 +1,9 @@
-// Contenuto della pagina finta: un sito di dispense scolastiche credibile.
+// Le dispense: il sito di studio che si apre dalla home (vedi boss.js).
 // Tutto è disegnato in HTML/SVG (niente immagini esterne): finestre di codice, terminali, schemi di rete.
 window.BossPagina = (() => {
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 
-  // ---------- date sempre attuali: le lezioni e le scadenze si calcolano a partire da oggi ----------
-  const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-  const tra = (giorni) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + giorni); return d; };
-  const breve = (giorni) => { const d = tra(giorni); return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`; };
-  const lunga = (giorni) => { const d = tra(giorni); return `${d.getDate()} ${MESI[d.getMonth()]} ${d.getFullYear()}`; };
-  const corta = (giorni) => { const d = tra(giorni); return `${d.getDate()} ${MESI[d.getMonth()].slice(0, 3)}`; };
   const annoScolastico = (() => { const d = new Date(); const a = d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1; return `${a}/${String(a + 1).slice(2)}`; })();
 
   // ---------- evidenziatore di sintassi (minimo, per le "schermate" di codice) ----------
@@ -300,21 +294,14 @@ nav a {
           <div><b>Informatica Facile</b><small>Dispense e materiali per il triennio</small></div></div>
         <nav class="st-nav">${materie().map((m) => `<button type="button" data-vai-m="${m.id}">${m.nome}</button>`).join('')}<button type="button" data-vai-e="esercitazioni">Esercitazioni</button><button type="button" data-vai-e="verifiche">Verifiche</button></nav>
         <label class="st-cerca"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" placeholder="Cerca negli argomenti…" aria-label="Cerca"></label>
-        <div class="st-utente"><button type="button" class="st-campana" aria-label="Notifiche">🔔</button><span class="st-avatar">S</span><span class="st-nome-ut">Studente</span></div>
+        <button type="button" class="st-torna" data-chiudi-studio>🎲 <span>Torna ai giochi</span></button>
       </header>
       <div class="st-corpo">
         <aside class="st-indice" id="st-menu"></aside>
         <main class="st-articolo"><div id="st-v-lettura"></div><div id="st-v-esercitazioni" hidden></div><div id="st-v-verifiche" hidden></div></main>
-        <aside class="st-lato"><div id="st-toc-box"><p class="st-etichetta">In questa pagina</p><ul id="st-toc"></ul></div>
-          <div class="st-box"><p class="st-etichetta">Scadenze</p>
-            <ul class="st-scadenze"><li><b>${corta(7)}</b> TPSIT · consegna esercizi sui thread</li><li><b>${corta(14)}</b> Sistemi e Reti · verifica subnetting</li><li><b>${corta(21)}</b> Informatica · progetto SQL</li></ul></div>
-          <div class="st-box"><p class="st-etichetta">Materiali allegati</p>
-            <ul class="st-allegati"><li>📄 Tabella potenze di 2.pdf</li><li>📄 Esercitazione 3 - testo.pdf</li><li>🗂️ Packet Tracer - lab2.pkt</li></ul></div></aside>
+        <aside class="st-lato"><div id="st-toc-box"><p class="st-etichetta">In questa pagina</p><ul id="st-toc"></ul></div></aside>
       </div>
-      <footer class="st-piede">Informatica Facile · materiale didattico a uso interno · aggiornato il ${breve(0)}/${tra(0).getFullYear()}</footer>
-      <div class="st-notifica" hidden role="status"><div class="st-notifica-icona">🔔</div>
-        <div><b>Nessuna notifica</b><p>Non ci sono novità.</p></div>
-        <button type="button" class="st-chiudi-notifica" aria-label="Chiudi">✕</button></div>
+      <footer class="st-piede">Informatica Facile · dispense per il triennio di informatica</footer>
     </div>`;
   }
   // il menu laterale: solo i capitoli della materia in cui si è (su telefono si apre con ☰); la materia si cambia
@@ -348,9 +335,9 @@ nav a {
       const m = materia(st.m), a = argomento(st.m, st.a), i = m.argomenti.indexOf(a);
       const prec = m.argomenti[i - 1], succ = m.argomenti[i + 1];
       lett.innerHTML = `${briciole([[scegliMateria(m.id), null, true], [a.titolo]])}<h1>${a.titolo}</h1>
-        <div class="st-meta"><span>Aggiornato il ${lunga(a.giorni)}</span><span>·</span><span>${a.minuti} min di lettura</span><span class="st-tag">${m.nome}</span><span class="st-tag">Classe 5ª</span></div>
+        <div class="st-meta"><span>${a.minuti} min di lettura</span><span class="st-tag">${m.nome}</span><span class="st-tag">Classe 5ª</span></div>
         ${a.corpo()}
-        <div class="st-fine-lezione"><button type="button" class="st-bt" data-vai-e="esercitazioni">✎ Esercitati su questo argomento</button><button type="button" class="st-bt secondario">⬇ Scarica PDF</button></div>
+        <div class="st-fine-lezione"><button type="button" class="st-bt" data-vai-e="esercitazioni">✎ Esercitati su questo argomento</button></div>
         <div class="st-pagine">${prec ? `<button type="button" class="st-link" data-vai-a="${m.id}:${prec.id}">← ${prec.titolo}</button>` : '<span></span>'}${succ ? `<button type="button" class="st-link" data-vai-a="${m.id}:${succ.id}">${succ.titolo} →</button>` : ''}</div>`;
     }
     if (st.vista === 'esercitazioni' || st.vista === 'verifiche') allenamento(st.vista);
@@ -505,8 +492,6 @@ nav a {
       if (b('[data-inizia]')) { const v = al.verifiche; v.domande = pesca('verifiche'); v.consegnata = false; v.fine = v.timer ? Date.now() + 20 * 60000 : null; return allenamento('verifiche'); }
       if (b('[data-consegna]')) return consegna();
       if (b('[data-annulla]') || b('[data-nuova]')) { const v = al.verifiche; v.domande = null; v.consegnata = false; v.fine = null; return allenamento('verifiche'); }
-      if (b('.st-chiudi-notifica')) { root.querySelector('.st-notifica').hidden = true; return; }
-      if (b('.st-campana')) { root.querySelector('.st-notifica').hidden = false; return; }
     });
     root.addEventListener('change', (e) => {
       const cm = e.target.closest('[data-cambia-m]');
@@ -536,13 +521,10 @@ nav a {
       if (Date.now() >= v.fine) consegna();
     }, 1000);
   }
-  // l'indirizzo resta sempre /dispense: la posizione nelle dispense non va nell'URL
-  function query() { return ''; }
-
   function mostrata() {
     // a ogni apertura si riapre l'ultimo capitolo visitato (mai un indice)
     if (st.capitolo && root) vai('argomento', st.capitolo.m, st.capitolo.a);
   }
 
-  return { html, avvia, query, mostrata, _test: { corretta, prepara, norm, subnetCasuale, ORDINE, stato: () => st, esercizi: () => al } };
+  return { html, avvia, mostrata, _test: { corretta, prepara, norm, subnetCasuale, ORDINE, stato: () => st, esercizi: () => al } };
 })();

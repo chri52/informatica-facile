@@ -383,7 +383,7 @@ ippopotamo|Grosso animale africano che ama stare a mollo
 rinoceronte|Porta il corno sul muso
 canguro|Salta e tiene il piccolo nel marsupio
 koala|Marsupiale ghiotto di foglie di eucalipto
-panda|Bianco e nero, mangia tanto bambu
+panda|Bianco e nero, mangia tanto bambù
 foca|Nuota con le pinne e riposa sul ghiaccio
 tricheco|Ha due lunghe zanne e i baffi
 pipistrello|Mammifero che sa volare

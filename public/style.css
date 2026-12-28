@@ -550,14 +550,10 @@ input::placeholder { color: rgba(243, 236, 217, .4); }
 /* partita in pausa perché qualcuno è sulle dispense (giochi di collaborazione) */
 .pausa-studio { text-align: center; padding: .45rem .8rem; background: rgba(209, 154, 42, .22); color: var(--avorio); font-weight: 500; }
 
-/* ---------- modalità studio (Boss Key) ---------- */
+/* ---------- suggerimenti della chat ---------- */
 kbd { display: inline-block; min-width: 1.5em; padding: .05rem .4rem; border-radius: 5px; border: 1px solid rgba(247, 240, 222, .4); border-bottom-width: 2px; font: 600 .85em var(--sans); text-align: center; color: var(--avorio); }
-.studio-riga { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .8rem; color: var(--tenue); font-size: .92rem; }
-.studio-riga input[type="checkbox"] { width: 1.15rem; height: 1.15rem; padding: 0; accent-color: var(--oro); }
-.studio-riga input[type="number"] { width: 5rem; padding: .4rem .5rem; text-align: center; }
-.suggerimento-prof { margin: .6rem 0 0; font-size: .82rem; color: var(--tenue); line-height: 1.4; }
-.chat .suggerimento-prof { margin: .3rem .8rem 0; }
-.rapido-prof { border-color: #e07a5f !important; color: #ffd2c4; }
+.suggerimento-chat { margin: .6rem 0 0; font-size: .82rem; color: var(--tenue); line-height: 1.4; }
+.chat .suggerimento-chat { margin: .3rem .8rem 0; }
 
 /* ======================= TRIS ======================= */
 .tr-tabellone {
@@ -701,7 +697,7 @@ button.f4-col:hover .f4-buco { background: radial-gradient(circle at 50% 50%, rg
 }
 .bn-pronto { padding: .8rem; font-size: 1.05rem; border-radius: 10px; cursor: pointer; }
 
-/* sezioni aggiunte in fondo alle regole (comandi della chat, modalità studio) */
+/* sezioni aggiunte in fondo alle regole (comandi della chat) */
 .regole-testo .regole-sezione { display: block; margin: .6rem 0 -.2rem -1.2rem; font-family: var(--serif); font-size: 1.05rem; }
 
 /* ======================= DAMA e SCACCHI: comuni ======================= */

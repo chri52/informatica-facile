@@ -1,19 +1,14 @@
-/* ============ PAGINA FINTA DELLE DISPENSE (Boss Key) ============
+/* ============ PAGINA DELLE DISPENSE (studio) ============
    Tutto è racchiuso in #studio, così non interferisce con lo stile del sito. */
 html.in-studio, html.in-studio body { overflow: hidden; }
-/* all'apertura il sito vero non si vede nemmeno per un attimo: resta nascosto finché le dispense non lo coprono */
-html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden !important; }
 
-#studio, #studio-carica {
+#studio {
   position: fixed; inset: 0; z-index: 2147483000;
   font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: #1f2d3d; background: #f5f7fa; text-align: left;
   -webkit-font-smoothing: auto;
 }
 #studio { overflow-y: auto; overflow-x: hidden; scroll-behavior: auto; }
-#studio-carica { z-index: 2147483001; background: #fff; display: grid; place-content: center; justify-items: center; gap: 14px; }
-#studio-carica p { margin: 0; color: #5b6b7f; font-size: 15px; }
-.studio-spinner { width: 38px; height: 38px; border-radius: 50%; border: 4px solid #dbe4ef; border-top-color: #1a5fb4; animation: st-gira .8s linear infinite; }
 @keyframes st-gira { to { transform: rotate(360deg); } }
 
 #studio *, #studio *::before, #studio *::after { box-sizing: border-box; }
@@ -26,7 +21,7 @@ html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden
   position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 22px;
   padding: 10px 24px; background: #fff; border-bottom: 1px solid #dde3ea; box-shadow: 0 1px 3px rgba(20, 40, 70, .05);
 }
-.st-logo { display: flex; align-items: center; gap: 10px; min-width: 220px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.st-logo { display: flex; align-items: center; gap: 10px; min-width: 220px; }
 .st-logo svg { width: 34px; height: 34px; }
 .st-logo b { display: block; font-size: 16px; color: #16365f; }
 .st-logo small { display: block; font-size: 11.5px; color: #6b7a8c; }
@@ -38,9 +33,9 @@ html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden
 .st-cerca svg { width: 16px; height: 16px; flex: none; }
 #studio .st-cerca input { all: unset; flex: 1; font-size: 13.5px; color: #1f2d3d; min-width: 0; }
 #studio .st-cerca input::placeholder { color: #8594a5; }
-.st-utente { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #4a5a6c; }
-.st-campana { position: relative; border: 0; background: none; font-size: 17px; padding: 4px; }
-.st-avatar { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #3f9b6b; color: #fff; font-weight: 600; font-size: 13px; }
+#studio .st-torna { flex: none; border: 0; border-radius: 18px; background: #1a5fb4; color: #fff; padding: 8px 14px; font-size: 13.5px; font-weight: 600; white-space: nowrap; margin-left: auto; }
+#studio .st-torna:hover { background: #164f97; }
+.st-cerca + .st-torna { margin-left: 0; }
 
 /* tre colonne */
 .st-corpo { display: grid; grid-template-columns: 250px minmax(0, 1fr) 250px; gap: 28px; max-width: 1400px; margin: 0 auto; padding: 24px; }
@@ -59,8 +54,6 @@ html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden
 .st-box ul { margin: 0; }
 .st-box li { padding: 6px 0; border-bottom: 1px solid #eef1f5; font-size: 12.8px; color: #3d4b5c; }
 .st-box li:last-child { border: 0; }
-.st-scadenze li { display: grid; grid-template-columns: 48px 1fr; gap: 6px; }
-.st-scadenze b { color: #b3261e; }
 
 /* articolo */
 .st-articolo { min-width: 0; background: #fff; border: 1px solid #dde3ea; border-radius: 10px; padding: 30px 40px 36px; line-height: 1.65; font-size: 15.5px; }
@@ -143,19 +136,8 @@ html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden
 
 .st-piede { text-align: center; font-size: 12px; color: #8594a5; padding: 10px 0 30px; }
 
-/* notifica */
-.st-notifica {
-  position: fixed; right: 22px; bottom: 22px; z-index: 6; display: flex; gap: 12px; align-items: flex-start;
-  width: 340px; padding: 14px 16px; background: #fff; border-radius: 10px; border: 1px solid #dde3ea;
-  box-shadow: 0 10px 30px rgba(15, 30, 55, .2); font-size: 13.5px; animation: st-entra .35s ease-out;
-}
-.st-notifica-icona { font-size: 20px; }
-.st-notifica p { margin: 3px 0; color: #4a5a6c; line-height: 1.4; }
-.st-notifica small { color: #8594a5; }
-.st-chiudi-notifica { border: 0; background: none; color: #8594a5; margin-left: auto; }
-@keyframes st-entra { from { transform: translateY(16px); opacity: 0; } }
 
-@media (max-width: 1150px) { .st-corpo { grid-template-columns: 220px minmax(0, 1fr); } .st-lato { display: none; } .st-nome-ut { display: none; } }
+@media (max-width: 1150px) { .st-corpo { grid-template-columns: 220px minmax(0, 1fr); } .st-lato { display: none; } }
 @media (max-width: 800px) { .st-corpo { grid-template-columns: 1fr; } .st-indice { display: none; } .st-nav { display: none; } .st-articolo { padding: 22px; } }
 
 /* indice laterale con materie e argomenti; su telefono si apre con ☰ */
@@ -282,5 +264,7 @@ html.avvio-studio body > *:not(#studio):not(#studio-carica) { visibility: hidden
 .st-nav::-webkit-scrollbar { display: none; }
 .st-logo svg { flex: none; }
 .st-cerca { flex: 1 1 170px; min-width: 150px; }
-@media (max-width: 1500px) { .st-top { gap: 14px; } .st-nav button { padding: 9px 8px; } .st-logo { min-width: 0; } .st-logo small, .st-nome-ut { display: none; } }
+@media (max-width: 1500px) { .st-top { gap: 14px; } .st-nav button { padding: 9px 8px; } .st-logo { min-width: 0; } .st-logo small, }
 @media (max-width: 1250px) and (min-width: 801px) { .st-logo small { display: none; } .st-nav button { padding: 8px 6px; font-size: 13px; } }
+/* telefono: la ricerca non si vede, quindi il pulsante va a destra */
+@media (max-width: 800px) { .st-cerca + .st-torna { margin-left: auto; } }

@@ -36,7 +36,7 @@ async function gioca(browser, id, nomeDisp) {
   let partita = false;
   try {
     await p.goto(URL);
-    await p.evaluate(() => { Boss.config({ grigia: false }); Boss.disattiva(); });
+    await p.evaluate(() => { Boss.disattiva(); });
     await p.fill('#nome-ingresso', `T${Math.random().toString(36).slice(2, 8)}`);
     await p.click('#form-nome button');
     await p.waitForSelector(`[data-gioco="${id}"]`, { state: 'attached', timeout: 8000 }); // l'elenco arriva dopo il nome (con tante prove insieme può tardare)

@@ -20,7 +20,7 @@ npm install
 npm start
 ```
 
-Poi apri http://localhost:3000. Il sito si apre su una pagina di dispense: premi `/` per passare ai giochi.
+Poi apri http://localhost:3000.
 Per provare in due apri una seconda finestra in incognito.
 
 ## I test

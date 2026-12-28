@@ -96,7 +96,7 @@
   // ---------- avviso "tocca a te" ----------
   // Se tocca a te mentre sei su un'altra scheda (o in un'altra finestra), il titolo della scheda lampeggia
   // e suona un din-don leggero; tutto si ferma appena torni sulla pagina. Vale per tutti i giochi a turni.
-  // Con le dispense aperte il titolo vero non si vede (lo nasconde boss.js) e i suoni sono sospesi.
+  // Con le dispense aperte il titolo del gioco non si vede (vedi boss.js) e i suoni sono sospesi.
   const TITOLO_BASE = 'Informatica Facile';
   const TITOLO_TURNO = '● Tocca a te — Informatica Facile';
   const TITOLO_LAMPO = '🔔 Tocca a te!';
@@ -146,11 +146,10 @@
     const m = meta(id);
     if (!m) return;
     $('#regole-titolo').textContent = `Regole: ${m.nome}`;
-    // a ogni gioco si aggiungono i comandi della chat e i tasti della modalità studio
+    // a ogni gioco si aggiungono i comandi della chat
     const comandi = Object.entries(m.comandi || {}).map(([c, d]) => `<li><b>${esc(c)}</b>: ${esc(d)}</li>`).join('');
     $('#regole-testo').innerHTML = m.regole.map((r) => `<li>${esc(r)}</li>`).join('')
-      + `<li class="regole-sezione">Comandi della chat</li>${comandi}`
-      + '<li class="regole-sezione">Modalità studio</li><li><b>Esc</b> apre le dispense; <b>/</b> o <b>\\</b> (oppure scrivere <b>gioca</b>) ti riporta alla partita, che nel frattempo resta salvata.</li>';
+      + `<li class="regole-sezione">Comandi della chat</li>${comandi}`;
     $('#regole').hidden = false;
     $('#chiudi-regole').focus();
   }
@@ -159,16 +158,14 @@
     if (b) apriRegole(b.dataset.regoleDi || (stato && stato.gioco) || scelto.gioco);
   });
   $('#chiudi-regole').addEventListener('click', () => ($('#regole').hidden = true));
-  // Esc ora è il Boss Key (vedi js/boss.js): le finestre si chiudono con i loro pulsanti.
 
-  // =================== MODALITÀ STUDIO (Boss Key) ===================
+  // =================== DISPENSE (studio) ===================
   // Il server sa chi è sulle dispense: serve per mettere in pausa i giochi di collaborazione.
   Boss.onCambio((attivo) => {
     socket.emit('boss', attivo);
-    // usciti dalle dispense dell'apertura: se c'è da scegliere il nome, il cursore va subito lì
+    // chiuse le dispense: se c'è da scegliere il nome, il cursore va subito lì
     if (!attivo && !$('#benvenuto').hidden) setTimeout(() => $('#nome-ingresso').focus(), 30);
   });
-  socket.on('prof', () => Boss.attiva({ subito: true }));
   // esecuzione pubblica (qualcuno ha scritto 67 in chat): il nome finisce nel vulcano
   socket.on('esecuzione', (d) => { if (window.Esecuzione) Esecuzione.avvia({ ...d, sonoIo: d.sonoIo !== undefined ? d.sonoIo : !!(stato && d.posto === stato.mioPosto) }); });
   // giochi in tempo reale: lo stato leggero arriva a ogni tick
@@ -186,13 +183,6 @@
   };
   socket.on('tick', (d) => { const T = stato && stato.partita && Tavoli[stato.partita.gioco]; if (T && T.tick) { T.tick(ctx, d); aggiornaInfoPosti(T); } });
   socket.on('cursore', (d) => { const T = stato && stato.partita && Tavoli[stato.partita.gioco]; if (T && T.cursore) T.cursore(ctx, d); });
-  const cfgStudio = Boss.config();
-  $('#studio-grigia').checked = cfgStudio.grigia;
-  $('#studio-secondi').value = cfgStudio.secondi;
-  $('#studio-grigia').addEventListener('change', (e) => Boss.config({ grigia: e.target.checked }));
-  $('#studio-secondi').addEventListener('change', (e) => { e.target.value = Boss.config({ secondi: e.target.value }).secondi; });
-  $('#studio-gesto').value = cfgStudio.gesto || 'entrambi';
-  $('#studio-gesto').addEventListener('change', (e) => Boss.config({ gesto: e.target.value }));
 
   // =================== INGRESSO ===================
   const daUrl = new URLSearchParams(location.search).get('tavolo');
@@ -679,7 +669,6 @@
   socket.on('allontanato', () => { tornaHome(); avviso('Sei stato tolto dal tavolo'); });
 
   socket.on('stato', (s) => {
-    Boss.attivita(); // per l'overlay di caricamento se si preme Esc proprio adesso
     const primo = !stato;
     stato = s;
     // giochi che ricevono solo le novità (es. i tratti nuovi di Disegna e indovina) le uniscono a quello che hanno già
@@ -1471,10 +1460,8 @@
   $('#conferma-no').addEventListener('click', () => ($('#conferma').hidden = true));
 
   // =================== CHAT E NUVOLETTE ===================
-  const RAPIDI = ['!prof', 'Bella mano!', 'Che fortuna 😅', 'Dai, tocca a te', 'Ben giocato 👏', 'Rivincita?'];
-  $('#rapidi').innerHTML = RAPIDI.map((t) => (t === '!prof'
-    ? '<button class="bottone mini-bt rapido-prof" data-rapido="!prof" title="Apre le dispense a tutti i giocatori del tavolo">🚨 !prof</button>'
-    : `<button class="bottone mini-bt" data-rapido="${esc(t)}">${esc(t)}</button>`)).join('');
+  const RAPIDI = ['Bella mano!', 'Che fortuna 😅', 'Dai, tocca a te', 'Ben giocato 👏', 'Rivincita?'];
+  $('#rapidi').innerHTML = RAPIDI.map((t) => `<button class="bottone mini-bt" data-rapido="${esc(t)}">${esc(t)}</button>`).join('');
   $('#suggerimento-ricarica').addEventListener('click', (e) => { const b = e.target.closest('[data-rapido]'); if (b) socket.emit('chat', b.dataset.rapido); });
   $('#rapidi').addEventListener('click', (e) => {
     const b = e.target.closest('[data-rapido]');

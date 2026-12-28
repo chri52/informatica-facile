@@ -2723,39 +2723,21 @@ fissa('DISPENSE: ARGOMENTI, ESERCITAZIONI, VERIFICHE');
   // niente percentuali o barre di avanzamento nelle dispense
   const tutto = ['boss-pagina.js', 'boss.js', ...fs.readdirSync(path.join(cartella, 'boss-contenuti')).map((f) => `boss-contenuti/${f}`)].map((f) => fs.readFileSync(path.join(cartella, f), 'utf8')).join('\n') + fs.readFileSync(path.join(__dirname, '..', 'public', 'boss.css'), 'utf8');
   for (const vietato of ['st-progresso', '% completato', 'Avanzamento del corso', 'st-barra', 'st-perc']) assert.ok(!tutto.includes(vietato), `nessuna traccia di avanzamento: ${vietato}`);
-  // niente nomi di professori, niente notifiche finte, niente classe precisa (farebbero insospettire)
-  for (const vietato of ['Prof.', 'prof:', '.prof', 'ha caricato', 'Nuovo materiale pubblicato', 'st-badge', '5ªB']) assert.ok(!tutto.includes(vietato), `niente nomi o notifiche finte: ${vietato}`);
-  // le scorciatoie di ritorno non scattano dentro un campo di testo (Esc invece apre sempre le dispense)
+  // niente nomi di professori, niente notifiche inventate, niente classe precisa
+  for (const vietato of ['Prof.', 'prof:', '.prof', 'ha caricato', 'Nuovo materiale pubblicato', 'st-badge', '5ªB']) assert.ok(!tutto.includes(vietato), `niente nomi o notifiche inventate: ${vietato}`);
   const boss = fs.readFileSync(path.join(cartella, 'boss.js'), 'utf8');
-  const regole = boss.slice(boss.indexOf('// (inizio: regole dei tasti di ritorno'), boss.indexOf('// (fine: regole dei tasti di ritorno'));
-  const T = vm.runInNewContext(`const PAROLA = 'gioca'; ${regole}; ({ tastoRitorno, contaParola })`);
-  assert.ok(T.tastoRitorno('/', false, false) && T.tastoRitorno('\\', false, false), '"/" e "\\" fuori dai campi tornano al gioco');
-  assert.ok(!T.tastoRitorno('/', true, false) && !T.tastoRitorno('\\', true, false) && !T.tastoRitorno('/', false, true), 'dentro un campo (o con Ctrl) no');
-  let d = ''; for (const c of 'gioca') d = T.contaParola(d, c, false); assert.strictEqual(d, 'gioca', 'la parola fuori dai campi');
-  d = ''; for (const c of 'gioca') d = T.contaParola(d, c, true); assert.strictEqual(d, '', 'la parola dentro un campo no');
-  // all'apertura si parte sempre dalle dispense; nessun pulsante visibile riporta al gioco; sul telefono: logo premuto 3 s
-  const lungo = boss.slice(boss.indexOf('// (inizio: pressione lunga sul logo'), boss.indexOf('// (fine: pressione lunga sul logo'));
-  const P = vm.runInNewContext(`${lungo}; ({ pressioneLunga, PRESSIONE_MS })`);
-  const prova = (eventi) => { let st = null, esci = false; for (const [ora, ev] of eventi) { const r = P.pressioneLunga(ora, st, ev); st = r.stato; esci = esci || r.esci; } return esci; };
-  assert.strictEqual(P.PRESSIONE_MS, 3000);
-  assert.ok(prova([[0, { tipo: 'giu', suLogo: true, x: 10, y: 10 }], [1500, { tipo: 'muovi', x: 18, y: 14 }], [3000, { tipo: 'tempo' }]]), '3 secondi sul logo (con un tremolio del dito): si esce');
-  assert.ok(!prova([[0, { tipo: 'giu', suLogo: true, x: 10, y: 10 }], [2900, { tipo: 'tempo' }]]), 'meno di 3 secondi no');
-  assert.ok(!prova([[0, { tipo: 'giu', suLogo: true, x: 10, y: 10 }], [2000, { tipo: 'su' }], [3000, { tipo: 'tempo' }]]), 'staccato prima: no');
-  assert.ok(!prova([[0, { tipo: 'giu', suLogo: true, x: 10, y: 10 }], [1000, { tipo: 'muovi', x: 60, y: 10 }], [3000, { tipo: 'tempo' }]]), 'dito spostato: no');
-  assert.ok(!prova([[0, { tipo: 'giu', suLogo: false, x: 10, y: 10 }], [3500, { tipo: 'tempo' }]]), 'fuori dal logo: no');
-  const indice0 = fs.readFileSync(path.join(cartella, '..', 'index.html'), 'utf8');
-  assert.ok(/const clicCentrale = \(e\) => e\.button === 1;/.test(boss) && /SECONDI_MIN = 0, SECONDI_MAX = 5, SECONDI_BASE = 2/.test(boss) && /if \(cfg\.secondi === 0\) \{ attiva\(\{ subito: true \}\); return; \}/.test(boss) && /<option value="0">0 \(subito\)<\/option>/.test(indice0), 'rotellina come Esc; finestra grigia da 0 (subito) a 5 secondi (predefinito 2)');
   const pag = fs.readFileSync(path.join(cartella, 'boss-pagina.js'), 'utf8'), indice = fs.readFileSync(path.join(cartella, '..', 'index.html'), 'utf8');
-  assert.ok(!/data-torna|Torna al gioco/.test(pag), 'nessun pulsante per tornare al gioco nelle dispense');
+  assert.ok(/data-chiudi-studio/.test(pag) && /data-apri-studio/.test(indice), 'le dispense si aprono dalla home e si chiudono con un pulsante visibile');
   // apertura dentro un capitolo (mai un indice), menu con la sola materia corrente, ultimo capitolo ricordato
   assert.ok(/const st = \{ vista: 'argomento'/.test(pag) && /materia\('sistemi'\)/.test(pag), 'prima apertura: un capitolo a caso di Sistemi e Reti');
   assert.ok(/function mostrata\(\) \{\n    \/\/ a ogni apertura si riapre l'ultimo capitolo visitato[^\n]*\n    if \(st\.capitolo && root\) vai\('argomento', st\.capitolo\.m, st\.capitolo\.a\);/.test(pag), 'a ogni apertura si riapre l\'ultimo capitolo');
   assert.ok(/if \(vista === 'argomento' && st\.m && st\.a\) \{ st\.capitolo = /.test(pag) && /if \(vista === 'materia'\) \{ vista = 'argomento'; a = capitoloDi\(m\); \}/.test(pag), 'la posizione si aggiorna a ogni capitolo; la materia porta dentro un capitolo');
   assert.ok(/function menu\(\) \{\n    const m = materia\(/.test(pag) && /data-cambia-m/.test(pag), 'menu laterale della sola materia; la materia si cambia dalle briciole');
   assert.ok(/if \(st\.vista === 'argomento'\) \{ al0\.m = st\.m; al0\.a = st\.a;/.test(pag), 'esercitazioni e verifiche partono dalla materia e dal capitolo che si stava leggendo');
-  assert.ok(/const avvio = \(\) => \{ prepara\(\); attiva\(\{ subito: true \}\); \};/.test(boss), 'all\'apertura si parte sempre dalle dispense');
-  assert.ok(/<html lang="it" class="avvio-studio">/.test(indice) && /html\.avvio-studio,html\.avvio-studio body\{background:#f5f7fa!important\}/.test(indice) && /if \(document\.body\) avvio\(\);/.test(boss) && /<title data-vero="Informatica Facile">Dispense di Informatica/.test(indice) && /<link rel="icon" href="[^"]*" data-vero="[^"]*">/.test(indice), 'nessun lampo del sito vero (nemmeno lo sfondo verde): pagina nascosta, sfondo delle dispense, titolo e icona finti fin dall\'inizio, dispense disegnate subito');
-  console.log(`✓ Dispense: ${file.length} materie, ${argomenti} argomenti con la loro pagina, ${domande} domande valide (risposta giusta riconosciuta, spiegazione), subnetting generato, niente percentuali di avanzamento, niente nomi di professori né notifiche finte, scorciatoie di ritorno ferme dentro i campi di testo, partenza sempre dalle dispense senza pulsanti di ritorno, logo premuto 3 secondi, apertura dentro un capitolo (primo a caso in Sistemi e Reti, poi l'ultimo visitato), menu della sola materia, esercitazioni contestuali`);
+  // il sito si apre sui giochi: le dispense partono da sole solo dall'indirizzo /dispense, senza travestimenti
+  assert.ok(/<html lang="it">/.test(indice) && /<title>Informatica Facile<\/title>/.test(indice) && !/data-vero|avvio-studio/.test(indice), 'la pagina parte con titolo e icona del sito');
+  assert.ok(/if \(location\.pathname\.startsWith\(INDIRIZZO\)\) attiva\(\);/.test(boss) && !/'blur'|visibilitychange|auxclick/.test(boss), 'niente aperture automatiche fuori da /dispense');
+  console.log(`✓ Dispense: ${file.length} materie, ${argomenti} argomenti con la loro pagina, ${domande} domande valide (risposta giusta riconosciuta, spiegazione), subnetting generato, niente percentuali di avanzamento, niente nomi di professori né notifiche inventate, il sito si apre sui giochi, pulsante per tornare, apertura dentro un capitolo (primo a caso in Sistemi e Reti, poi l'ultimo visitato), menu della sola materia, esercitazioni contestuali`);
 }
 
 // ======================= DIFESE: GUARDIA E BAN AUTOMATICO =======================

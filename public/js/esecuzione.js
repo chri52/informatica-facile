@@ -1,5 +1,5 @@
 // ESECUZIONE PUBBLICA: chi scrive 67 in chat viene gettato nel vulcano. Animazione a tutto schermo, ~7 secondi.
-// Non compare se sei sulle dispense (Boss Key): non deve tradirti.
+// Non compare se stai leggendo le dispense.
 window.Esecuzione = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let audio = null;

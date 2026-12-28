@@ -81,7 +81,7 @@ app.get('/privacy', (_q, r) => r.sendFile(path.join(__dirname, 'public', 'privac
 // la voce narrante del master di Draghi e Segrete (voci neurali di Edge, vedi voce.js)
 const voce = new (require('./voce').Voce)();
 app.get('/voce', voce.rotta(sicurezza.ipDi));
-// la pagina finta delle dispense ha un suo indirizzo: se si ricarica, il sito riparte da lì
+// le dispense hanno un loro indirizzo: aprendolo (o ricaricando) il sito parte da lì
 app.get('/dispense', (_q, r) => r.sendFile(path.join(__dirname, 'public', 'index.html')));
 
 const stanze = new Map();
@@ -404,7 +404,7 @@ function pianifica(s) {
       let attesa = null;
       if (gio.bot) attesa = ATTESA_BOT_MS * (g.velocitaBot || 1) * (1 + Math.random() * 2);
       // nelle sfide dove ognuno gioca per conto suo (saltaAssenti) chi è sulle dispense o ha perso la linea viene
-      // ritirato: lì si aspetta di più (con il prof in giro capita spesso di restare sulle dispense un minuto)
+      // ritirato: lì si aspetta di più (capita di restare sulle dispense un minuto)
       else if (!gio.connesso || gio.autoplay || gio.nascosto) attesa = GIOCHI[s.gioco].meta.saltaAssenti && !senzaBot(s) ? ASSENTE_SFIDA_MS : SOSTITUZIONE_MS;
       if (attesa == null) continue;
       s.timerSim.set(posto, { partita, id: setTimeout(() => {
@@ -493,7 +493,6 @@ function mossaComputer(s, posto, livello) {
 // Spiegazione dei comandi: compare con !comandi e nelle regole di ogni gioco.
 const AIUTO_COMANDI = {
   '!ricarica': `ti ridà ${FICHE_INIZIALI} fiche, ma solo quando le hai finite (0 fiche). Serve nei giochi con le fiche`,
-  '!prof': 'apre la pagina delle dispense a tutti i giocatori del tavolo (dalla chat globale: a tutto il sito)',
   '!restart': 'propone di ricominciare la partita da capo (se qualcosa è andato storto): decide la maggioranza del tavolo',
   '!fantasia': 'seguito da una domanda (per esempio !fantasia chi ha inventato il computer?): risponde fantasIA, la mini IA del sito, senza limite di domande (i messaggi a fantasIA vengono elaborati da Google Gemini, vedi la Privacy)',
   '!revive': 'in Draghi e Segrete riporta in vita i personaggi morti, con tutti i punti ferita e le stesse cose che avevano',
@@ -525,22 +524,17 @@ const COMANDI = {
   '!comandi': (s) => {
     messaggioSistema(s, `Comandi della chat: ${Object.entries(AIUTO_COMANDI).map(([c, d]) => `${c} ${d}`).join(' · ')}`);
   },
-  '!prof': (s, posto) => {
-    const g = s.posti[posto];
-    messaggioSistema(s, `🚨 ${g.nome} ha dato l'allarme prof`);
-    io.to(s.codice).emit('prof', { nome: g.nome });
-  },
 };
 
 // BLOCCO DEI COMANDI (dall'Ammiragliato): l'admin può spegnere per un po' i comandi della chat (il 67, !comandi,
-// !restart…) se qualcuno ne abusa. !prof e !ricarica funzionano sempre. Vale per tutto il sito.
-const SEMPRE_ATTIVI = ['!prof', '!ricarica', '!revive']; // funzionano anche con i comandi spenti
+// !restart…) se qualcuno ne abusa. !ricarica e !revive funzionano sempre. Vale per tutto il sito.
+const SEMPRE_ATTIVI = ['!ricarica', '!revive']; // funzionano anche con i comandi spenti
 let comandiBloccatiFino = 0; // ora (ms) fino a cui sono spenti; Infinity = fino al riavvio del server
 const comandiBloccati = () => Date.now() < comandiBloccatiFino;
 function avvisoBlocco() {
-  if (comandiBloccatiFino === Infinity) return '🔇 I comandi della chat sono disattivati dall\'Ammiragliato (tranne !prof e !ricarica)';
+  if (comandiBloccatiFino === Infinity) return '🔇 I comandi della chat sono disattivati dall\'Ammiragliato (tranne !ricarica)';
   const m = Math.max(1, Math.ceil((comandiBloccatiFino - Date.now()) / 60000));
-  return `🔇 I comandi della chat sono disattivati dall'Ammiragliato per altri ${m} ${m === 1 ? 'minuto' : 'minuti'} (tranne !prof e !ricarica)`;
+  return `🔇 I comandi della chat sono disattivati dall'Ammiragliato per altri ${m} ${m === 1 ? 'minuto' : 'minuti'} (tranne !ricarica)`;
 }
 
 // ESECUZIONE PUBBLICA: chi scrive 67 in chat viene gettato nel vulcano. Il tavolo si ferma per tutti durante l'animazione.
@@ -654,8 +648,7 @@ const connessioniPerIp = new Map();
 const chatGlobale = [];
 let nChatGlobale = 0;
 const MAX_CHAT_GLOBALE = 60;
-let ultimoProfGlobale = 0, ultimaEsecuzioneGlobale = 0;
-const PROF_GLOBALE_ATTESA_MS = 30000; // l'allarme prof per tutto il sito al massimo ogni 30 secondi
+let ultimaEsecuzioneGlobale = 0;
 // _da e _a (l'identificativo di chi scrive e di chi ha chiesto a fantasIA) restano sul server: a ognuno arriva solo
 // "mio" / "aMe", così "Tu" non dipende dal nome (due persone con lo stesso nome non si confondono)
 const vistaGlobale = (m, id) => { const { _da, _a, ...resto } = m; return { ...resto, mio: !!(id && _da === id), aMe: !!(id && _a === id) }; };
@@ -852,7 +845,7 @@ io.on('connection', (socket) => {
     if (!chatGlobaleConsentita(ipSocket)) { socket.emit('avvisoPrivato', 'Troppi messaggi da questa rete: aspetta qualche secondo'); return; }
     // nei giochi che controllano la chat del tavolo (Disegna, Chi è l'Alieno, Spie e parole…) la chat globale
     // permetterebbe di aggirare le regole (scrivere la parola, dire chi è l'Alieno): chi gioca o guarda lì aspetta
-    if (stanza && chatControllata(stanza) && !/^!(prof|comandi)\b/i.test(String(testo || '').trim())) {
+    if (stanza && chatControllata(stanza) && !/^!comandi\b/i.test(String(testo || '').trim())) {
       socket.emit('avvisoPrivato', '🔒 Durante questa partita la chat globale è chiusa per chi è al tavolo: usa la chat del tavolo');
       return;
     }
@@ -863,20 +856,12 @@ io.on('connection', (socket) => {
     const cmd = grezzo.toLowerCase();
     const spento = comandiBloccati() && !SEMPRE_ATTIVI.includes(cmd.split(' ')[0]);
     if (spento && cmd.startsWith('!')) { socket.emit('avvisoPrivato', avvisoBlocco()); return; }
-    if (cmd === '!comandi') { socket.emit('avvisoPrivato', 'Nella chat globale: !prof manda tutto il sito sulle dispense; !fantasia seguito da una domanda fa rispondere fantasIA, la mini IA del sito (senza limite di domande; i messaggi a fantasIA vengono elaborati da Google Gemini, vedi la Privacy in fondo alla pagina); il resto dei comandi (!ricarica, !restart) si usa al tavolo'); return; }
+    if (cmd === '!comandi') { socket.emit('avvisoPrivato', 'Nella chat globale: !fantasia seguito da una domanda fa rispondere fantasIA, la mini IA del sito (senza limite di domande; i messaggi a fantasIA vengono elaborati da Google Gemini, vedi la Privacy in fondo alla pagina); il resto dei comandi (!ricarica, !restart) si usa al tavolo'); return; }
     const domanda = domandaDa(grezzo);
     if (domanda !== null) {
       chiediFantasia(domanda,
         () => pubblicaGlobale({ nome: chi, testo: censura(grezzo), _da: presenza.id }),
         (risposta) => pubblicaGlobale({ nome: `🤖 ${NOME_IA}`, testo: risposta, ia: true, a: chi, _a: presenza.id }));
-      return;
-    }
-    if (cmd === '!prof') {
-      const ora = Date.now();
-      if (ora - ultimoProfGlobale < PROF_GLOBALE_ATTESA_MS) { socket.emit('avvisoPrivato', `L'allarme prof è appena scattato: riprova tra ${Math.ceil((PROF_GLOBALE_ATTESA_MS - (ora - ultimoProfGlobale)) / 1000)} secondi`); return; }
-      ultimoProfGlobale = ora;
-      io.emit('prof', { nome: chi });
-      pubblicaGlobale({ nome: '🚨', testo: `${chi} ha dato l'allarme prof a tutto il sito`, sistema: true });
       return;
     }
     if (eSessantasette(grezzo) && spento) socket.emit('avvisoPrivato', avvisoBlocco());
@@ -1379,7 +1364,7 @@ io.on('connection', (socket) => {
     socket.to(s.codice).emit('cursore', { posto: i, cella: Number.isInteger(cella) ? cella : null });
   });
 
-  // Boss Key: il giocatore è sulla pagina delle dispense (o è tornato)
+  // il giocatore è sulla pagina delle dispense (o è tornato)
   socket.on('boss', (attivo) => {
     const s = stanza;
     const i = mioPosto();
