@@ -61,6 +61,31 @@ Proverbio|Il diavolo fa le pentole ma non i coperchi.
 Proverbio|Chi è causa del suo mal pianga se stesso.
 Proverbio|Campa cavallo che l'erba cresce.
 Proverbio|In bocca al lupo.
+Proverbio|Chi rompe paga e i cocci sono suoi.
+Proverbio|A buon intenditor poche parole.
+Proverbio|Meglio tardi che mai.
+Proverbio|Non c'è due senza tre.
+Proverbio|Tutto è bene quel che finisce bene.
+Proverbio|Tutte le strade portano a Roma.
+Proverbio|Il gioco è bello quando dura poco.
+Proverbio|La notte porta consiglio.
+Proverbio|Tra i due litiganti il terzo gode.
+Proverbio|Meglio soli che male accompagnati.
+Proverbio|Chi di speranza vive, disperato muore.
+Proverbio|Lontano dagli occhi, lontano dal cuore.
+Proverbio|Non dire gatto se non ce l'hai nel sacco.
+Proverbio|La fretta è cattiva consigliera.
+Proverbio|Finché c'è vita c'è speranza.
+Proverbio|A mali estremi, estremi rimedi.
+Proverbio|Roma non fu fatta in un giorno.
+Proverbio|Chi va via perde il posto all'osteria.
+Proverbio|L'ospite è come il pesce: dopo tre giorni puzza.
+Proverbio|Non svegliare il can che dorme.
+Proverbio|Errare è umano, perseverare è diabolico.
+Proverbio|Il mondo è bello perché è vario.
+Proverbio|Batti il ferro finché è caldo.
+Proverbio|Sposa bagnata, sposa fortunata.
+Proverbio|Buon sangue non mente.
 Dante Alighieri, Inferno|Nel mezzo del cammin di nostra vita mi ritrovai per una selva oscura, ché la diritta via era smarrita.
 Dante Alighieri, Inferno|Lasciate ogni speranza, voi ch'intrate.
 Dante Alighieri, Inferno|Fatti non foste a viver come bruti, ma per seguir virtute e canoscenza.
