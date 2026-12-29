@@ -101,6 +101,31 @@ Di quale città è tipica la bistecca alta di manzo cotta alla brace?|Firenze|Mi
 Che cos'è la "'nduja" calabrese?|Un salame morbido e piccante da spalmare|Un formaggio fresco|Un dolce al miele|Un pane al peperoncino|2
 Quale formaggio fresco di pasta filata, ripieno di panna, è tipico della Puglia?|Burrata|Ricotta|Stracchino|Taleggio|1
 Come si chiamano i biscotti secchi alle mandorle di Prato, da inzuppare nel vin santo?|Cantucci|Amaretti|Baci di dama|Brutti ma buoni|1
+Quale farina si usa tradizionalmente per preparare i pizzoccheri della Valtellina?|Farina di grano saraceno|Farina di mais|Farina di riso|Farina di castagne|2
+Qual è l'ingrediente principale delle panelle palermitane?|Farina di ceci|Farina di mais|Farina di riso|Farina di mandorle|2
+Quale formaggio si usa tradizionalmente per il ripieno dei cannoli siciliani?|Ricotta|Mascarpone|Gorgonzola|Stracchino|1
+Quale legume viene utilizzato per preparare la farinata ligure?|Ceci|Fagioli|Lenticchie|Piselli|1
+Di quale città marchigiana sono tipiche le olive ripiene impanate e fritte dette ascolane?|Ascoli Piceno|Ancona|Pesaro|Macerata|1
+Quale farina è alla base del castagnaccio toscano?|Farina di castagne|Farina di segale|Farina di avena|Farina di orzo|1
+Quale crema si trova nel tradizionale pasticciotto leccese?|Crema pasticcera|Crema al pistacchio|Crema al caffè|Crema di nocciole|2
+Quale pesce viene utilizzato per preparare il baccalà?|Merluzzo|Tonno|Salmone|Pesce spada|1
+In quale città si celebra tradizionalmente lo Scoppio del Carro la domenica di Pasqua?|Firenze|Siena|Lucca|Pisa|2
+In quale città umbra si svolge la Giostra della Quintana con il bersaglio chiamato Inquintana?|Foligno|Terni|Perugia|Orvieto|3
+In quale città sarda si svolge la Sartiglia durante il Carnevale?|Oristano|Cagliari|Sassari|Nuoro|3
+Con quale materiale si realizzano principalmente i tappeti delle tradizionali infiorate italiane?|Petali di fiori|Trucioli di ferro|Frammenti di vetro|Fili di lana|1
+Quale strumento musicale tradizionale italiano è dotato di una sacca d'aria e di più canne?|Zampogna|Mandolino|Tamburello|Organetto|2
+In quale piazza si corre il celebre Palio di Siena?|Piazza del Campo|Piazza della Signoria|Piazza Navona|Piazza San Marco|1
+In toscano, che cosa significa "babbo"?|Papà|Nonno|Fratello|Zio|1
+In veneto, che cosa significa "toso"?|Ragazzo|Anziano|Maestro|Contadino|2
+In napoletano, che cosa significa "munnezza"?|Spazzatura|Finestra|Moneta|Scarpa|2
+In milanese, che cosa significa "sciur"?|Signore|Bambino|Gatto|Fratello|2
+Nel linguaggio milanese, che cos'è la "schiscetta"?|Il contenitore per il pranzo da portare fuori casa|Una piccola bicicletta|Una sciarpa di lana|Una moneta antica|3
+In quale regione si trovano le Grotte di Frasassi?|Marche|Umbria|Abruzzo|Molise|2
+Vicino a quale città si trova la Cascata delle Marmore?|Terni|Arezzo|Viterbo|Rieti|2
+Di quale città siciliana fa parte l'isola di Ortigia?|Siracusa|Trapani|Messina|Agrigento|2
+Quale isola della laguna veneziana è famosa per la lavorazione del vetro?|Murano|Burano|Torcello|Giudecca|1
+Da quale lago dell'Alto Adige emerge il celebre campanile di Curon?|Lago di Resia|Lago di Braies|Lago di Carezza|Lago di Caldaro|3
+In quale città si trovano i due antichi rioni chiamati Sasso Caveoso e Sasso Barisano?|Matera|Potenza|Bari|Lecce|2
 `,
   spettacolo: `
 Chi portò al successo "Il cielo in una stanza"?|Mina|Ornella Vanoni|Patty Pravo|Milva|2
