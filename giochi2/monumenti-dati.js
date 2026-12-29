@@ -81,6 +81,21 @@ const M = [
   ['Tempio di Wat Arun', 'Bangkok', 'Thailandia', '🛕', 3, 'Il Tempio dell\'Alba sul fiume Chao Phraya.'],
   ['Baia di Ha Long', 'Quang Ninh', 'Vietnam', '⛵', 2, 'Migliaia di isolotti di calcare nel mare.'],
   ['Uluru', 'Territorio del Nord', 'Australia', '🪨', 2, 'Enorme monolite rosso sacro agli aborigeni.'],
+    ['Ponte Vecchio', 'Firenze', 'Italia', '🌉', 1, 'Attraversa il fiume Arno ed è famoso per le sue botteghe di gioiellieri.'],
+  ['L’Arena', 'Verona', 'Italia', '🏟️', 1, 'Antico anfiteatro romano che ospita celebri spettacoli di opera lirica.'],
+  ['Castel Sant’Angelo', 'Roma', 'Italia', '🏰', 2, 'Nacque come mausoleo dell’imperatore Adriano e fu trasformato in una fortezza.'],
+  ['Palazzo Ducale', 'Venezia', 'Italia', '🏛️', 2, 'Antica sede del governo della Serenissima e residenza dei dogi.'],
+  ['Museo del Louvre', 'Parigi', 'Francia', '🖼️', 1, 'Davanti al suo ingresso si trova una piramide di vetro e al suo interno è custodita la Gioconda.'],
+  ['Buckingham Palace', 'Londra', 'Regno Unito', '👑', 1, 'Residenza reale famosa per la cerimonia del cambio della guardia.'],
+  ['Casa Batlló', 'Barcellona', 'Spagna', '🏠', 2, 'Edificio di Antoni Gaudí con una facciata colorata e un tetto che ricorda il dorso di un drago.'],
+  ['Museo Guggenheim', 'Bilbao', 'Spagna', '🏛️', 2, 'Museo progettato da Frank Gehry, riconoscibile per le superfici curve rivestite di titanio.'],
+  ['Porta Nigra', 'Treviri', 'Germania', '🏛️', 3, 'Antica porta romana il cui nome latino richiama il colore scuro della pietra.'],
+  ['Cattedrale di Notre-Dame', 'Parigi', 'Francia', '⛪', 1, 'Cattedrale gotica sull’Île de la Cité, resa celebre anche da un romanzo di Victor Hugo.'],
+  ['Statua di Hachikō', 'Tokyo', 'Giappone', '🐕', 2, 'Ricorda un cane fedele che attese per anni il ritorno del padrone alla stazione di Shibuya.'],
+  ['Tempio del Cielo', 'Pechino', 'Cina', '🏯', 2, 'Complesso religioso nel quale gli imperatori pregavano per ottenere buoni raccolti.'],
+  ['Gateway Arch', 'Saint Louis', 'Stati Uniti', '🌉', 3, 'Grande arco in acciaio inossidabile che celebra l’espansione americana verso ovest.'],
+  ['Space Needle', 'Seattle', 'Stati Uniti', '🗼', 2, 'Torre panoramica costruita per l’Esposizione universale del 1962, con una cima simile a un disco volante.'],
+  ['Moschea di Hassan II', 'Casablanca', 'Marocco', '🕌', 3, 'Grande edificio religioso affacciato sull’Oceano Atlantico, caratterizzato da un altissimo minareto.'],
 ];
 // alcuni luoghi sono regioni o isole: l'importante è la coppia luogo + paese
 const MONUMENTI = M.map(([nome, citta, paese, icona, fama, indizio]) => ({ nome, citta, paese, icona, fama, indizio }));
