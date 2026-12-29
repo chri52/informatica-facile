@@ -262,6 +262,11 @@ ranuncolo rododendro rosa rosmarino
 salice salvia sambuco sequoia
 tarassaco tiglio timo tulipano
 verbena viola violetta vischio
+albicocco arancio baobab bocca_di_leone bucaneve
+cotone crassula dipladenia dracena filodendro fresia
+limone melograno monstera nocciolo ontano
+passiflora pero pesco plumeria poinsettia pothos pratolina pungitopo
+robinia sanseveria strelitzia surfinia susino tillandsia
 zafferano zagara zinnia`,
 };
 
