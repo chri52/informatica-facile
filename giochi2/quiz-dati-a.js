@@ -107,6 +107,31 @@ Chi era il re longobardo sconfitto da Carlo Magno nel 774?|Desiderio|Alboino|Liu
 Quale repubblica marinara aveva come simbolo il leone di San Marco?|Venezia|Genova|Pisa|Amalfi|1
 Quale famosa disfida del 1503 vide cavalieri italiani contro cavalieri francesi?|La disfida di Barletta|La battaglia di Fornovo|La congiura dei Pazzi|Il sacco di Roma|2
 In che anno ci fu il sacco di Roma dei lanzichenecchi?|1527|1494|1559|1600|3
+Quale re persiano fu sconfitto da Alessandro Magno a Gaugamela?|Dario III|Serse I|Ciro il Grande|Dario I|3
+In quale battaglia del 480 a.C. morì il re spartano Leonida?|Termopili|Maratona|Platea|Salamina|2
+In quale battaglia del 216 a.C. Annibale sconfisse i Romani in Puglia?|Canne|Zama|Trasimeno|Trebbia|2
+In quale battaglia del 31 a.C. Ottaviano sconfisse Marco Antonio e Cleopatra?|Azio|Filippi|Farsalo|Munda|2
+Quale imperatore estese la cittadinanza romana a quasi tutti i liberi nel 212?|Caracalla|Settimio Severo|Diocleziano|Marco Aurelio|3
+Quale imperatore romano introdusse la tetrarchia?|Diocleziano|Costantino|Teodosio|Aureliano|3
+Quale imperatore bizantino fece redigere il Corpus iuris civilis?|Giustiniano|Eraclio|Basilio II|Alessio Comneno|2
+Quale re longobardo emanò nel 643 un celebre editto di leggi scritte?|Rotari|Agilulfo|Autari|Liutprando|3
+Quale sovrano tedesco si umiliò a Canossa nel 1077 davanti a papa Gregorio VII?|Enrico IV|Enrico V|Ottone I|Federico Barbarossa|2
+In quale battaglia del 1176 la Lega Lombarda sconfisse Federico Barbarossa?|Legnano|Cortenuova|Campaldino|Montaperti|2
+Quale rivolta scoppiata a Palermo nel 1282 cacciò gli Angioini dalla Sicilia?|I Vespri siciliani|I Fasci siciliani|Il tumulto dei Ciompi|La rivolta di Masaniello|2
+In quale città francese ebbero sede i papi per gran parte del Trecento?|Avignone|Lione|Parigi|Marsiglia|2
+Quale trattato del 1494 divise le nuove terre tra Spagna e Portogallo?|Il trattato di Tordesillas|Il trattato di Utrecht|Il trattato di Cateau-Cambrésis|Il trattato di Madrid|2
+Quale frate domenicano fu impiccato e bruciato a Firenze nel 1498?|Girolamo Savonarola|Giordano Bruno|Tommaso Campanella|Jan Hus|2
+Quale città fu assediata invano dagli Ottomani nel 1529 e nel 1683?|Vienna|Budapest|Belgrado|Venezia|2
+Quale editto del 1598 concesse agli ugonotti una certa libertà di culto?|L'editto di Nantes|L'editto di Worms|L'editto di Milano|L'editto di Fontainebleau|2
+Chi governò l'Inghilterra come Lord Protettore dal 1653 al 1658?|Oliver Cromwell|Thomas Cromwell|Guglielmo d'Orange|Tommaso Moro|2
+Quale zar fondò San Pietroburgo nel 1703?|Pietro il Grande|Ivan il Terribile|Alessandro I|Nicola I|1
+Quale granduca di Toscana abolì la pena di morte nel 1786?|Pietro Leopoldo|Cosimo III|Ferdinando III|Gian Gastone|3
+Con quale trattato del 1797 Napoleone cedette Venezia all'Austria?|Campoformio|Tilsit|Presburgo|Lunéville|3
+Quale ex schiavo fu tra i capi della rivoluzione di Haiti?|Toussaint Louverture|Simón Bolívar|José de San Martín|Miguel Hidalgo|3
+Quale città insorse contro gli austriaci nelle Cinque giornate del marzo 1848?|Milano|Venezia|Brescia|Torino|1
+Quale battaglia del 1859 ispirò a Henry Dunant l'idea della Croce Rossa?|Solferino|Magenta|Montebello|Palestro|2
+In quale battaglia del 1896 l'esercito italiano fu sconfitto dagli etiopi?|Adua|Dogali|Caporetto|El Alamein|2
+Quale deputato socialista fu rapito e ucciso dai fascisti nel giugno 1924?|Giacomo Matteotti|Antonio Gramsci|Piero Gobetti|Filippo Turati|1
 `,
   geografia: `
 Qual è la capitale dell'Australia?|Canberra|Sydney|Melbourne|Perth|1
