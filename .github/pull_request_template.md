@@ -8,7 +8,9 @@ Compito (se c'è): #
 
 ## Ho usato l'intelligenza artificiale?
 
-No / Sì, per:
+Se l'hai usata, scrivi qui sotto quale e per cosa. Se non scrivi niente, dichiari di non averla usata.
+
+IA usata:
 
 ## Controlli
 
